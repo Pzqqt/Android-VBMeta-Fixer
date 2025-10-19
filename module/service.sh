@@ -64,12 +64,12 @@ update_status "Starting service" "⏳"
 
 # Add to target.txt if not already present
 if [ -f "$TARGET" ]; then
-    if ! grep -q "com.reveny.vbmetafix.service" "$TARGET"; then
+    if grep -v '^[[:space:]]*#' "$TARGET" | grep -q "com.reveny.vbmetafix.service"; then
+        echo "vbmeta-fixer: service.sh - already in target.txt" >> /dev/kmsg
+    else
         sed -i -e ':a' -e '/^\n*$/{$d;N;};/\n$/ba' "$TARGET"
         echo "com.reveny.vbmetafix.service" >> "$TARGET"
         echo "vbmeta-fixer: service.sh - added to target.txt" >> /dev/kmsg
-    else
-        echo "vbmeta-fixer: service.sh - already in target.txt" >> /dev/kmsg
     fi
 else
     mkdir -p "$(dirname "$TARGET")"

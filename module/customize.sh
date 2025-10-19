@@ -36,12 +36,12 @@ fi
 
 # Check if /data/adb/tricky_store/target.txt exists and contains the service.
 if [ -f /data/adb/tricky_store/target.txt ]; then
-    if ! grep -q "com.reveny.vbmetafix.service" /data/adb/tricky_store/target.txt; then
+    if grep -v '^[[:space:]]*#' /data/adb/tricky_store/target.txt | grep -q "com.reveny.vbmetafix.service"; then
+        ui_print "- Service exists in target.txt"
+    else
         sed -i -e ':a' -e '/^\n*$/{$d;N;};/\n$/ba' /data/adb/tricky_store/target.txt;
         echo "com.reveny.vbmetafix.service" >> /data/adb/tricky_store/target.txt
         ui_print "- Service added to target.txt"
-    else
-        ui_print "- Service exists in target.txt"
     fi
 else
     echo "com.reveny.vbmetafix.service" > /data/adb/tricky_store/target.txt
