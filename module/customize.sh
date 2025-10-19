@@ -1,3 +1,6 @@
+if ! $BOOTMODE; then
+    abort "You can't install this module in recovery"
+fi
 if [ "$API" -lt 26 ]; then
     abort "You can't use this module on Android below 8.0"
 fi
