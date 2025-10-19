@@ -1,4 +1,3 @@
-ABI="$(getprop ro.product.cpu.abi)"
 if [ "$API" -lt 26 ]; then
     abort "You can't use this module on Android below 8.0"
 fi
